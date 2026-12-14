@@ -98,10 +98,3 @@
   #INF Binaries/star/QcomPkg/Drivers/PILDxe/PILDxe.inf
   INF Binaries/star/QcomPkg/Drivers/PILProxyDxe/PILProxyDxe.inf
   INF Binaries/star/QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf
-
-!if $(UNIXNU_PAYLOAD) == 1
-  INF UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
-  INF UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
-  INF UniXNUPkg/Application/UniXNU/UniXNU.inf
-  INF DarwinBootPkg/Driver/DarwinBoot.inf
-!endif
