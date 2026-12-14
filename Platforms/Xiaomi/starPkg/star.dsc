@@ -24,6 +24,9 @@
   SKUID_IDENTIFIER               = DEFAULT
   FLASH_DEFINITION               = starPkg/star.fdf
   USE_CUSTOM_DISPLAY_DRIVER      = 0
+!ifndef UNIXNU_PAYLOAD
+  DEFINE UNIXNU_PAYLOAD          = 0
+!endif
 
   #
   # 0 = SM8350
@@ -78,8 +81,22 @@
   #
   ConfigurationMapLib|starPkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
 
+!if $(UNIXNU_PAYLOAD) == 1
+  # UniXNU Libraries
+  UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
+  FdtLib|MdePkg/Library/BaseFdtLib/BaseFdtLib.inf
+!endif
+
 [Components]
   #
   # ACPI Tables
   #
   venus/AcpiTables.inf
+
+!if $(UNIXNU_PAYLOAD) == 1
+  # UniXNU Boot Manager, RamDisk & DarwinBoot
+  UniXNUPkg/Application/UniXNU/UniXNU.inf
+  UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
+  UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
+  DarwinBootPkg/Driver/DarwinBoot.inf
+!endif
