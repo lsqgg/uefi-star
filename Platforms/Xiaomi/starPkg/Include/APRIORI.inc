@@ -60,7 +60,7 @@ APRIORI DXE {
 !endif
 
   INF Binaries/star/QcomPkg/Drivers/PILProxyDxe/PILProxyDxe.inf
-  INF Binaries/star/QcomPkg/Drivers/PILDxe/PILDxe.inf
+  #INF Binaries/star/QcomPkg/Drivers/PILDxe/PILDxe.inf
   INF Binaries/star/QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf
   INF Binaries/star/QcomPkg/Drivers/IPCCDxe/IPCCDxe.inf
   INF Binaries/star/QcomPkg/Drivers/GLinkDxe/GLinkDxe.inf

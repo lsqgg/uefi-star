@@ -128,8 +128,9 @@ GetFontScale ()
   // Get Smaller Display Dimension
   UINT32 ShorterDimension = (FB_WIDTH < FB_HEIGHT) ? FB_WIDTH : FB_HEIGHT;
 
-  // Return Calculated Font Scale
-  return (ShorterDimension < 426) ? 1 : (UINT8)(ShorterDimension / 426);
+  // Return Calculated Font Scale (capped at 2 for high-res portrait panels to fit full DXE logs)
+  UINT8 Scale = (ShorterDimension < 426) ? 1 : (UINT8)(ShorterDimension / 426);
+  return (Scale > 2) ? 2 : Scale;
 }
 
 VOID
