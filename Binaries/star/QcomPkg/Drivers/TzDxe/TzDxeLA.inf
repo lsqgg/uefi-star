@@ -7,7 +7,7 @@
   ENTRY_POINT                    = EfiEntry
 
 [Binaries.AARCH64]
-  PE32|TzDxeLA.efi|*
+  PE32|TzDxeLA.patched.efi|*
 
 [Depex]
   TRUE
