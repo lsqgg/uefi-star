@@ -1,0 +1,36 @@
+name: Build UEFI for Xiaomi 11 Ultra (star)
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - 'Binaries/star/**'
+      - 'Platforms/Xiaomi/starPkg/**'
+      - 'Resources/Configs/star.toml'
+      - 'Resources/DTBs/star.dtb'
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Build mode"
+        type: choice
+        options: ["DEBUG", "RELEASE"]
+        default: "DEBUG"
+env:
+  CI_BUILD: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Setup environment
+        run: bash ./setup_env.sh -p apt
+      - name: Build uefi-star
+        run: python3 ./build_uefi.py -d star -r ${{ inputs.release || 'DEBUG' }}
+      - name: Upload Mu-star.img
+        uses: actions/upload-artifact@v4
+        with:
+          name: uefi-star-${{ inputs.release || 'DEBUG' }}
+          path: |
+            Mu-star.img
+            Build/starPkg/*/FV/SILICIUM_UEFI.fd
